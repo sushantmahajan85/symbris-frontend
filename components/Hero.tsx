@@ -21,6 +21,8 @@ export function Hero() {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(true);
   const hover = useRef(false);
+  const touchX = useRef(0);
+  const show = (i: number) => { setAt((i + SLIDES.length) % SLIDES.length); setPlaying(false); };
 
   useEffect(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false); }, []);
   useEffect(() => {
@@ -30,41 +32,46 @@ export function Hero() {
   }, [playing]);
 
   return (
-    <section id="hero" className="relative isolate overflow-hidden pb-14 pt-36 xl:pt-44" aria-label="Symbris Global highlights">
-      <div className="slide-bgs absolute inset-0 -z-20" aria-hidden>
+    <section id="hero" className="relative isolate overflow-hidden pb-14 lg:pt-36 xl:pt-44" aria-label="Symbris Global highlights">
+      <div className="hero-photo slide-bgs absolute inset-0 -z-20" aria-hidden>
         {SLIDES.map((s, i) => <Image key={s.dot} src={s.image} alt="" fill sizes="100vw" quality={70} preload={i === 0} className={`slide-bg object-cover${i === at ? ' on' : ''}`} />)}
       </div>
-      <div className="hero-overlay absolute inset-0 -z-10" />
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="min-w-0 lg:col-span-7">
-          <div className="slides items-center" onMouseEnter={() => { hover.current = true; }} onMouseLeave={() => { hover.current = false; }}>
+      <div className="hero-photo hero-overlay absolute inset-0 -z-10" />
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Below lg this fills the first screen: photo on top, text and buttons at the bottom */}
+        <div className="hero-screen min-w-0 lg:col-span-7">
+          <div className="hero-rise slides items-end lg:items-center" onPointerEnter={e => { hover.current = e.pointerType === 'mouse'; }} onPointerLeave={() => { hover.current = false; }}
+            onTouchStart={e => { touchX.current = e.touches[0].clientX; }} onTouchEnd={e => { const dx = e.changedTouches[0].clientX - touchX.current; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); }}>
             {SLIDES.map((s, i) => (
               <div key={s.dot} className={`slide${i === at ? ' on' : ''}`} aria-hidden={i !== at}>
                 {s.title ? (
                   <>
-                    <p className="font-display text-4xl font-bold text-white sm:text-6xl">{s.title}</p>
-                    <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">{s.text}</p>
-                    <Link href={s.href} className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-gold-300 hover:text-gold-200">Learn more <ArrowRight className="h-4 w-4" strokeWidth={1.9} aria-hidden /></Link>
+                    <p className="font-display text-4xl font-bold leading-tight text-white sm:text-6xl">{s.title}</p>
+                    <p className="mt-3 max-w-xl leading-relaxed text-slate-300 lg:mt-6 lg:text-lg">{s.text}</p>
+                    <Link href={s.href} className="mt-1 lg:mt-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-gold-300 hover:text-gold-200">Learn more <ArrowRight className="h-4 w-4" strokeWidth={1.9} aria-hidden /></Link>
                   </>
                 ) : (
                   <>
-                    <h1 className="font-display text-[2.7rem] font-bold leading-[1.04] text-white sm:text-6xl xl:text-[4.4rem]">Beyond Events.<br /><span className="grad-gold">Into Experiences.</span></h1>
-                    <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">Connecting People. Building Communities. Creating Global Experiences.</p>
+                    <h1 className="font-display text-[clamp(2rem,11vw,2.7rem)] font-bold leading-[1.04] text-white sm:text-6xl xl:text-[4.4rem]">Beyond Events.<br /><span className="grad-gold">Into Experiences.</span></h1>
+                    <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-300 lg:mt-6">Connecting People. Building Communities. Creating Global Experiences.</p>
                   </>
                 )}
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="#upcoming" className={`${GOLD_BTN} px-7`}>Explore Our Events</Link>
-            <Link href="#work-with-us" className={`${GHOST_BTN} px-6`}>Partner With Us</Link>
-            <InterestButton subject="Plan an event" className={`${GHOST_BTN} px-6`}>Plan Your Event</InterestButton>
+          <div className="hero-rise mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:mt-8" style={{ '--i': 1 } as CSSProperties}>
+            <Link href="#upcoming" className={`${GOLD_BTN} col-span-2 px-7`}>Explore Our Events</Link>
+            <Link href="#work-with-us" className={`${GHOST_BTN} px-2 text-[15px] sm:px-6 sm:text-base`}>Partner With Us</Link>
+            <InterestButton subject="Plan an event" className={`${GHOST_BTN} px-2 text-[15px] sm:px-6 sm:text-base`}>Plan Your Event</InterestButton>
           </div>
-          <div className="mt-6 flex items-center gap-1">
+          <div className="hero-rise mt-3 flex items-center gap-1.5 lg:mt-6 lg:gap-1" style={{ '--i': 2 } as CSSProperties}>
             {SLIDES.map((s, i) => (
-              <button key={s.dot} type="button" onClick={() => { setAt(i); setPlaying(false); }} aria-label={`Show ${s.dot}`} aria-current={i === at} className="grid h-11 w-8 place-items-center"><span className={`h-2 rounded-full transition-all ${i === at ? 'w-6 bg-gold-400' : 'w-2 bg-white/40'}`} /></button>
+              <button key={s.dot} type="button" onClick={() => show(i)} aria-label={`Show ${s.dot}`} aria-current={i === at} className="grid h-11 flex-1 place-items-center lg:w-8 lg:flex-none">
+                {/* a bar that fills while its slide plays; from lg up a dot */}
+                <span className={`h-1 w-full overflow-hidden rounded-full bg-white/25 lg:h-2 lg:transition-all ${i === at ? 'lg:w-6 lg:bg-gold-400' : 'lg:w-2 lg:bg-white/40'}`}>{i === at && <span className={`block h-full rounded-full bg-gold-400 lg:hidden${playing ? ' hero-fill' : ''}`} />}</span>
+              </button>
             ))}
-            <button type="button" onClick={() => setPlaying(p => !p)} aria-label={playing ? 'Pause banner' : 'Play banner'} className="ml-2 grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white">{playing ? <Pause className="h-4 w-4" strokeWidth={1.9} aria-hidden /> : <Play className="h-4 w-4" strokeWidth={1.9} aria-hidden />}</button>
+            <button type="button" onClick={() => setPlaying(p => !p)} aria-label={playing ? 'Pause banner' : 'Play banner'} className="ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 text-white">{playing ? <Pause className="h-4 w-4" strokeWidth={1.9} aria-hidden /> : <Play className="h-4 w-4" strokeWidth={1.9} aria-hidden />}</button>
           </div>
         </div>
         <div className="enter min-w-0 lg:col-span-5" style={{ '--i': 3 } as CSSProperties}><FeaturedEvent /></div>

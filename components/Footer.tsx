@@ -81,17 +81,24 @@ function Newsletter() {
   );
 }
 
-/** tawk.to live chat. It loads once for the whole visit, so on phones it always sits high enough to clear the ticket bar of event pages. Without an ID in site-config.js, a button that opens the interest form takes its place. */
+/** tawk.to live chat. On phones it loads after the first screen, because its greeting would cover the hero buttons. It loads once for the whole visit, so on phones it always sits high enough to clear the ticket bar of event pages. Without an ID in site-config.js, a button that opens the interest form takes its place. */
 function Chat() {
   const site = useSite();
   useEffect(() => {
     if (!site?.tawk.propertyId || document.getElementById('tawk')) return;
-    window.Tawk_API = { ...window.Tawk_API, customStyle: { zIndex: 65, visibility: { desktop: { position: 'br', xOffset: 20, yOffset: 20 }, mobile: { position: 'br', xOffset: 12, yOffset: 92 } } } };
-    window.Tawk_LoadStart = new Date();
-    const s = document.createElement('script');
-    s.id = 'tawk'; s.async = true; s.crossOrigin = 'anonymous';
-    s.src = `https://embed.tawk.to/${site.tawk.propertyId}/${site.tawk.widgetId || 'default'}`;
-    document.head.appendChild(s);
+    const load = () => {
+      window.Tawk_API = { ...window.Tawk_API, customStyle: { zIndex: 65, visibility: { desktop: { position: 'br', xOffset: 20, yOffset: 20 }, mobile: { position: 'br', xOffset: 12, yOffset: 92 } } } };
+      window.Tawk_LoadStart = new Date();
+      const s = document.createElement('script');
+      s.id = 'tawk'; s.async = true; s.crossOrigin = 'anonymous';
+      s.src = `https://embed.tawk.to/${site.tawk.propertyId}/${site.tawk.widgetId || 'default'}`;
+      document.head.appendChild(s);
+    };
+    if (innerWidth >= 1024) { load(); return; }
+    const onScroll = () => { if (scrollY > innerHeight * 0.7) { removeEventListener('scroll', onScroll); load(); } };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
   }, [site]);
   if (!site || site.tawk.propertyId) return null;
   return <InterestButton subject="General enquiry" className="chat-btn fixed right-4 z-40 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-brand-600 px-5 font-semibold text-white shadow-glow hover:bg-brand-500"><MessageCircle className="h-5 w-5" strokeWidth={1.9} aria-hidden />Chat</InterestButton>;

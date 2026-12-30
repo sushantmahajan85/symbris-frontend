@@ -15,21 +15,21 @@ export function FeaturedEvent() {
   if (!ev) return null;
   const price = priceLabel(ev);
   return (
-    <div className="grad-border card-glow relative rounded-[32px] bg-ink-900/85 p-6 backdrop-blur-xl sm:p-8">
+    <div className="grad-border card-glow relative rounded-[32px] bg-ink-900/85 p-5 backdrop-blur-xl sm:p-8">
       <p className="text-sm font-semibold text-gold-300">Upcoming featured event</p>
       <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">{ev.title}</h2>
       <p className="mt-1 font-display text-lg text-gold-300">{ev.tagline}</p>
-      <p className="mt-3 leading-relaxed text-slate-300">{ev.about}</p>
+      <p className="mt-3 hidden leading-relaxed text-slate-300 sm:block">{ev.about}</p>
       {!ev.dateLabel && <Countdown target={ev.start + 'T09:00:00+05:30'} />}
       <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-sm">
         <div><dt className="text-slate-400">Where</dt><dd className="mt-1 font-semibold text-white">{ev.city}</dd></div>
         <div><dt className="text-slate-400">When</dt><dd className="mt-1 font-semibold text-white">{dateRange(ev)}</dd></div>
         <div><dt className="text-slate-400">From</dt><dd className="tnum mt-1 font-semibold text-white">{price ?? 'To be announced'}</dd></div>
       </dl>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <InterestButton subject="Express interest" eventId={ev.id} className={`${GOLD_BTN} px-4`}>Express Interest</InterestButton>
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <InterestButton subject="Express interest" eventId={ev.id} className={`${GOLD_BTN} px-2 text-[15px] sm:px-4 sm:text-base`}>Express Interest</InterestButton>
         {/* The event pages are off, so event links open the interest form. With the pages on: <Link href={eventUrl(ev)}> */}
-        <InterestButton subject="Register" eventId={ev.id} className={`${GHOST_BTN} px-4`}>Register</InterestButton>
+        <InterestButton subject="Register" eventId={ev.id} className={`${GHOST_BTN} px-2 text-[15px] sm:px-4 sm:text-base`}>Register</InterestButton>
       </div>
     </div>
   );
@@ -51,10 +51,10 @@ export function Countdown({ target, className = 'mt-6 gap-2' }: { target: string
         const value = String(Math.floor(left / ms)).padStart(2, '0');
         left %= ms;
         return (
-          <div key={unit} className="petal grad-border flex min-w-[68px] flex-col items-center justify-center bg-gradient-to-br from-brand-600/90 to-fuchsia-700/80 px-3 py-3 sm:min-w-[84px] sm:py-4">
+          <div key={unit} className="petal grad-border flex min-w-0 flex-col items-center justify-center bg-gradient-to-br from-brand-600/90 to-fuchsia-700/80 px-1 py-3 sm:min-w-[84px] sm:px-3 sm:py-4">
             {/* the key replays the tick animation when the number changes */}
             <span key={value} className={`tnum inline-block font-display text-2xl font-bold text-white sm:text-4xl${started ? ' tick' : ''}`}>{value}</span>
-            <span className="mt-1 text-[11px] font-medium uppercase tracking-wider text-brand-100">{unit}</span>
+            <span className="mt-1 text-[10px] font-medium uppercase sm:text-[11px] sm:tracking-wider text-brand-100">{unit}</span>
           </div>
         );
       })}

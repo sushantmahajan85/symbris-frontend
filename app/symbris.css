@@ -278,6 +278,20 @@ summary::-webkit-details-marker { display: none; }
 .slide { opacity: 0; visibility: hidden; translate: 24px 0; transition: opacity .5s, translate .7s var(--ease-out), visibility .5s; }
 .slide.on { opacity: 1; visibility: visible; translate: 0 0; }
 .slide-bg { opacity: 0; transition: opacity 1s; } .slide-bg.on { opacity: 1; }
+@media (max-width: 1023px) {
+  .hero-screen { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(94svh, 860px); padding-top: 6.5rem; }
+  /* the photo keeps to the first screen, so it is not zoomed to the height of the whole section */
+  .hero-photo { bottom: auto; height: min(76svh, 700px); overflow: hidden; }
+  .hero-photo.hero-overlay { height: calc(min(76svh, 700px) + 1px); background:
+    linear-gradient(180deg, rgba(7,4,15,.5) 0%, rgba(7,4,15,0) 24%, rgba(7,4,15,.32) 44%, rgba(7,4,15,.86) 72%, #07040F 100%),
+    radial-gradient(90% 60% at 100% 25%, rgba(162,28,175,.38), transparent 65%),
+    radial-gradient(80% 50% at 0% 65%, rgba(124,58,237,.42), transparent 65%); }
+  .hero-photo .slide-bg.on { animation: kenburns 9s ease-out both; }
+  .hero-rise { animation: rvUp 1s var(--ease-out) calc(var(--i, 0) * 130ms + 100ms) both; }
+  .hero-fill { animation: heroFill 6s linear both; }
+}
+@keyframes heroFill { from { transform: translateX(-100%); } to { transform: none; } }
+@media (max-width: 639px) { .bar-in { height: 76px; } .bar-logo { height: 66px; width: 61px; } }
 .chat-btn { bottom: 1rem; }
 body[data-event-page] .chat-btn { bottom: 5.75rem; }
 @media (min-width: 1024px) { body[data-event-page] .chat-btn { bottom: 1rem; } }
