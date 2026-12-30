@@ -9,7 +9,7 @@ type Api = { openInterest(subject: string, eventId?: string): void; send(data: E
 const Context = createContext<Api | null>(null);
 export const useInterest = () => useContext(Context)!;
 
-const SUBJECTS = ['Register', 'Express interest', 'Plan an event', 'Event partnership', 'Outsourced consultation', 'Sales support', 'Bespoke event', 'Sponsorship', 'Exhibition', 'Strategic partnership', 'Media partnership', 'Speaking opportunity', 'Award nomination', 'Jury', 'Community membership', 'Careers', 'General enquiry'];
+const SUBJECTS = ['Register', 'Express interest', 'Plan an event', 'Corporate Events', 'Event Management', 'Event Production', 'Weddings & Celebrations', 'Private Parties', 'Networking Experiences', 'Event partnership', 'Outsourced consultation', 'Sales support', 'Bespoke event', 'Sponsorship', 'Exhibition', 'Strategic partnership', 'Media partnership', 'Speaking opportunity', 'Award nomination', 'Jury', 'Community membership', 'Careers', 'General enquiry'];
 
 /** Holds the one interest form and the toasts. Open the form from anywhere with <InterestButton>. */
 export function InterestProvider({ children }: { children: ReactNode }) {

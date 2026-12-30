@@ -1,8 +1,9 @@
 export type MenuItem = { label: string; href: string; full?: string; subs: [label: string, href: string][] };
 
-// Only the landing page is live, so the menu and footer point to its sections.
+// Only the landing page and the legal pages are live, so the menu and footer point to landing page sections.
 export const MENU: MenuItem[] = [
   { label: 'Home', href: '/', subs: [] },
+  { label: 'Explore', href: '/#explore', subs: [] },
   { label: 'Services', href: '/#services', subs: [] },
   { label: 'Partner With Us', href: '/#work-with-us', subs: [] },
   { label: 'Upcoming Events', href: '/#upcoming', subs: [] },
@@ -22,12 +23,11 @@ export const MENU: MenuItem[] = [
 // ];
 export const subUrl = (href: string, sub: string) => (sub.startsWith('#') ? href + sub : sub);
 
+// Kept short: Explore, Our Services and Work With Us are sections of the landing page. The legal links sit in the bottom bar.
 // A third value opens the interest form with that subject.
 export const FOOTER: [title: string, links: [label: string, href: string, subject?: string][]][] = [
-  ['Explore', [['Our Events', '/#upcoming'], ['Conferences & Summits', '/#services'], ['Awards & Recognition', '/#services'], ['Media & Publications', '/#services'], ['Communities & Experiences', '/#services'], ['Past Experiences', '/#past-experiences']]],
-  ['Our Services', ['Corporate Events', 'Event Management', 'Event Production', 'Weddings & Celebrations', 'Private Parties', 'Networking Experiences'].map(label => [label, '/#work-with-us', 'Plan an event'])],
-  ['Work With Us', [['Organise an Event', '/#work-with-us', 'Plan an event'], ['Event Partnership', '/#work-with-us', 'Event partnership'], ['Become a Sponsor', '/#work-with-us', 'Sponsorship'], ['Exhibition Opportunities', '/#work-with-us', 'Exhibition'], ['Media Partnerships', '/#work-with-us', 'Media partnership'], ['Brand Collaborations', '/#work-with-us', 'Strategic partnership']]],
-  ['Get in Touch', [['Submit an Enquiry', '/#work-with-us', 'General enquiry'], ['Partner With Us', '/#work-with-us'], ['Careers', '/#work-with-us', 'Careers']]]
+  ['Company', [['About Us', '/#about'], ['Our Services', '/#services'], ['Our Events', '/#upcoming']]],
+  ['Get in Touch', [['Contact Us', '/#contact'], ['Partner With Us', '/#work-with-us'], ['Careers', '/#contact', 'Careers']]]
 ];
 // Full footer, for when the other pages are turned on:
 // export const FOOTER: [title: string, links: [label: string, href: string, subject?: string][]][] = [

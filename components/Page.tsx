@@ -73,7 +73,7 @@ export function LegalPage({ title }: { title: string }) {
     <main id="main">
       <section className="mx-auto min-h-[60vh] max-w-3xl px-4 pb-20 pt-44 sm:px-6">
         <h1 className="font-display text-4xl font-bold text-white sm:text-5xl">{title}</h1>
-        <p className="mt-6 text-lg leading-relaxed text-slate-300">The final text is being prepared and will be published here before launch. For any question, <Link href="/contact#enquiry" className="text-gold-300 underline">contact us</Link>.</p>
+        <p className="mt-6 text-lg leading-relaxed text-slate-300">The final text is being prepared and will be published here before launch. For any question, <Link href="/#contact" className="text-gold-300 underline">contact us</Link>.</p>
       </section>
     </main>
   );

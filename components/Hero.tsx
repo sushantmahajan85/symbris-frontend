@@ -11,10 +11,10 @@ const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit
 const CONFERENCE = photo('photo-1540575467063-178a50c2df87');
 const SLIDES = [
   { dot: 'Symbris Global', image: CONFERENCE },
-  { dot: 'Conferences', image: CONFERENCE, title: 'Conferences & Summits', href: '#services', text: 'International conferences, corporate summits, industry forums and leadership gatherings that connect decision-makers, experts, innovators and business communities.' },
-  { dot: 'Awards', image: photo('photo-1492684223066-81342ee5ff30'), title: 'Awards & Recognition', href: '#services', text: 'Celebrating outstanding achievements, emerging talent, leadership excellence and innovation through curated industry recognition platforms.' },
-  { dot: 'Media', image: photo('photo-1504711434969-e33886168f5c'), title: 'Media & Publications', href: '#services', text: 'Media and editorial platforms that amplify industry voices, share insights and highlight achievements across business and professional communities.' },
-  { dot: 'Communities', image: photo('photo-1517457373958-b7bdd4587205'), title: 'Communities & Experiential Events', href: '#services', text: 'Social, networking, lifestyle and community experiences that encourage meaningful relationships, shared interests and memorable connections.' }
+  { dot: 'Conferences', image: CONFERENCE, title: 'Conferences & Summits', href: '#explore', text: 'International conferences, corporate summits, industry forums and leadership gatherings that connect decision-makers, experts, innovators and business communities.' },
+  { dot: 'Awards', image: photo('photo-1492684223066-81342ee5ff30'), title: 'Awards & Recognition', href: '#explore', text: 'Celebrating outstanding achievements, emerging talent, leadership excellence and innovation through curated industry recognition platforms.' },
+  { dot: 'Media', image: photo('photo-1504711434969-e33886168f5c'), title: 'Media & Publications', href: '#explore', text: 'Media and editorial platforms that amplify industry voices, share insights and highlight achievements across business and professional communities.' },
+  { dot: 'Communities', image: photo('photo-1517457373958-b7bdd4587205'), title: 'Communities & Experiential Events', href: '#explore', text: 'Social, networking, lifestyle and community experiences that encourage meaningful relationships, shared interests and memorable connections.' }
 ];
 
 export function Hero() {
