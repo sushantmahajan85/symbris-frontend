@@ -1,5 +1,6 @@
 'use client';
-import { createContext, useCallback, useContext, useId, useRef, useState, type ButtonHTMLAttributes, type FormEvent, type ReactNode } from 'react';
+import Link from 'next/link';
+import { createContext, useCallback, useContext, useId, useRef, useState, type ButtonHTMLAttributes, type ComponentProps, type FormEvent, type ReactNode } from 'react';
 import { CircleAlert, CircleCheck, X } from 'lucide-react';
 import { useEvents, type Enquiry } from '@/lib/store';
 import { useLayer } from '@/lib/use-layer';
@@ -77,9 +78,9 @@ export function InterestProvider({ children }: { children: ReactNode }) {
 }
 
 const INPUT = 'mt-1.5 min-h-[48px] w-full rounded-xl border bg-ink-800 px-4 text-white placeholder:text-slate-400 focus:border-brand-400';
-const inputClass = (invalid = false) => `${INPUT} ${invalid ? 'border-rose-400' : 'border-white/10'}`;
+export const inputClass = (invalid = false) => `${INPUT} ${invalid ? 'border-rose-400' : 'border-white/10'}`;
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+export function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="text-sm font-medium text-slate-200">{label}</label>
@@ -89,8 +90,8 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-/** The form itself. Used in the dialog above, and directly on pages such as Contact. */
-export function InterestForm({ subject, eventId = '', onSent }: { subject: string; eventId?: string; onSent?(): void }) {
+/** The form itself. Used in the dialog above, and directly on pages such as Contact. compact is the short, one-column form in the banner. */
+export function InterestForm({ subject, eventId = '', compact = false, onSent }: { subject: string; eventId?: string; compact?: boolean; onSent?(): void }) {
   const uid = useId();
   const events = useEvents();
   const { send } = useInterest();
@@ -114,15 +115,15 @@ export function InterestForm({ subject, eventId = '', onSent }: { subject: strin
   }
 
   return (
-    <form className="grid gap-4 sm:grid-cols-2" noValidate onSubmit={submit}>
+    <form className={compact ? 'grid gap-3' : 'grid gap-4 sm:grid-cols-2'} noValidate onSubmit={submit}>
       <Field id={`${uid}_name`} label="Full name" error={errors.name}><input id={`${uid}_name`} name="name" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name && `${uid}_name_e`} className={inputClass(!!errors.name)} /></Field>
       <Field id={`${uid}_email`} label="Email" error={errors.email}><input id={`${uid}_email`} name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email && `${uid}_email_e`} className={inputClass(!!errors.email)} /></Field>
       <Field id={`${uid}_phone`} label="Phone (optional)"><input id={`${uid}_phone`} name="phone" type="tel" autoComplete="tel" className={inputClass()} /></Field>
-      <Field id={`${uid}_org`} label="Organisation (optional)"><input id={`${uid}_org`} name="org" autoComplete="organization" className={inputClass()} /></Field>
+      {!compact && <Field id={`${uid}_org`} label="Organisation (optional)"><input id={`${uid}_org`} name="org" autoComplete="organization" className={inputClass()} /></Field>}
       <Field id={`${uid}_subject`} label="I’m interested in"><select id={`${uid}_subject`} name="subject" defaultValue={subject} className={inputClass()}>{SUBJECTS.map(s => <option key={s}>{s}</option>)}</select></Field>
-      <Field id={`${uid}_event`} label="Event"><select id={`${uid}_event`} name="event" defaultValue={eventId} className={inputClass()}><option value="">Not about one event</option>{events.map(e => <option key={e.id} value={e.id}>{e.title}</option>)}</select></Field>
-      <div className="sm:col-span-2"><Field id={`${uid}_msg`} label="Message (optional)"><textarea id={`${uid}_msg`} name="message" rows={3} className={`${inputClass()} py-3`} /></Field></div>
-      <button disabled={busy} className="min-h-[52px] rounded-2xl bg-gold-400 font-semibold text-ink-950 hover:bg-gold-300 sm:col-span-2">Send</button>
+      {!compact && <Field id={`${uid}_event`} label="Event"><select id={`${uid}_event`} name="event" defaultValue={eventId} className={inputClass()}><option value="">Not about one event</option>{events.map(e => <option key={e.id} value={e.id}>{e.title}</option>)}</select></Field>}
+      {!compact && <div className="sm:col-span-2"><Field id={`${uid}_msg`} label="Message (optional)"><textarea id={`${uid}_msg`} name="message" rows={3} className={`${inputClass()} py-3`} /></Field></div>}
+      <button disabled={busy} className={`min-h-[52px] rounded-2xl bg-gold-400 font-semibold text-ink-950 hover:bg-gold-300 ${compact ? 'mt-1' : 'sm:col-span-2'}`}>{compact ? 'Show Interest' : 'Send'}</button>
     </form>
   );
 }
@@ -131,4 +132,10 @@ export function InterestForm({ subject, eventId = '', onSent }: { subject: strin
 export function InterestButton({ subject, eventId, ...props }: { subject: string; eventId?: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
   const { openInterest } = useInterest();
   return <button type="button" {...props} onClick={() => openInterest(subject, eventId)} />;
+}
+
+/** A menu or footer link. With a subject it opens the interest form instead of going to href. */
+export function NavAnchor({ subject, onClick, ...props }: { subject?: string } & ComponentProps<typeof Link>) {
+  const { openInterest } = useInterest();
+  return <Link {...props} onClick={e => { onClick?.(e); if (subject) { e.preventDefault(); openInterest(subject); } }} />;
 }

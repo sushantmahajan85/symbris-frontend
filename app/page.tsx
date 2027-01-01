@@ -1,9 +1,7 @@
-import { ArrowRight, Building2, Clapperboard, ClipboardList, Gem, Handshake, Heart, MessagesSquare, PartyPopper, TrendingUp } from 'lucide-react';
+import { ArrowRight, Award, Building2, Clapperboard, ClipboardList, Gem, Handshake, Heart, MessagesSquare, Newspaper, PartyPopper, Presentation, TrendingUp, Users } from 'lucide-react';
 import { EventGrid, EventTicker, Testimonials } from '@/components/Events';
-import { ExplorePanels } from '@/components/Explore';
 import { Hero } from '@/components/Hero';
 import { InterestButton } from '@/components/Interest';
-import { FormCard } from '@/components/Page';
 import { Reveal } from '@/components/Reveal';
 import { GOLD_BTN } from '@/lib/styles';
 
@@ -28,10 +26,12 @@ const PARTNERSHIP = [
   { icon: TrendingUp, subject: 'Sales support', title: 'Sales support', text: 'Help with sponsorship, exhibition and delegate sales.' },
   { icon: Gem, subject: 'Bespoke event', title: 'Bespoke events', text: 'Destination weddings, milestone celebrations and high-tea networking.' }
 ];
-const PAST = [
-  ['Conference platforms', 'Our founder helped build conference platforms and international industry engagements across multiple markets at DIGITALCONFEX.'],
-  ['Speakers and sponsors', 'Hands-on experience in conference conceptualisation, speaker engagement and sponsorship development.'],
-  ['Networking and delivery', 'Business networking and event execution that bring leaders, professionals and organisations together.']
+// The ids are targets of the menu, banner and footer links.
+const PILLARS = [
+  { id: 'conferences', icon: Presentation, title: 'Conferences, Expos & Summits', text: 'Ideas, insights and industry connections through impactful business platforms.' },
+  { id: 'awards', icon: Award, title: 'Awards & Recognition', text: 'Celebrating excellence, innovation, leadership and outstanding achievements.' },
+  { id: 'media', icon: Newspaper, title: 'Media & Publications', text: 'Stories, perspectives and knowledge that amplify voices and industry developments.' },
+  { id: 'communities', icon: Users, title: 'Communities & Experiences', text: 'Curated gatherings and experiences that build connections and belonging.' }
 ];
 
 export default function Home() {
@@ -43,13 +43,22 @@ export default function Home() {
       <section id="explore" className="scroll-mt-24 py-20 sm:py-24">
         <div className={WRAP}>
           <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-            <h2 className={`${H2} leading-tight`}>Explore <span className="grad-gold">Symbris Global</span></h2>
             <div>
-              <p className="font-display text-xl font-semibold text-white">Creating platforms. Connecting people.</p>
-              <p className="mt-3 text-lg leading-relaxed text-slate-400">SYMBRIS GLOBAL creates meaningful platforms through conferences, exhibitions, awards, media and curated experiences. We bring businesses, industry leaders, innovators, brands and communities together to exchange ideas, build relationships, celebrate achievements and unlock new opportunities.</p>
+              <p className="text-sm font-semibold text-gold-300">CREATING PLATFORMS. CONNECTING PEOPLE.</p>
+              <h2 className={`${H2} mt-3 leading-tight`}>Experiences that bring ideas, industries and <span className="grad-gold">people together.</span></h2>
             </div>
+            <p className="self-end text-lg leading-relaxed text-slate-400">SYMBRIS GLOBAL creates meaningful platforms through conferences, exhibitions, awards, media and curated experiences. We bring businesses, industry leaders, innovators, brands and communities together to exchange ideas, build relationships, celebrate achievements and unlock new opportunities.</p>
           </Reveal>
-          <ExplorePanels />
+          <Reveal className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {PILLARS.map(({ id, icon: Icon, title, text }, i) => (
+              <div key={id} id={id} className="stat-cell scroll-mt-32 bg-ink-900 p-6 sm:p-7">
+                <Icon className="h-8 w-8 text-brand-400" strokeWidth={1.9} aria-hidden />
+                <p className="tnum mt-5 font-display text-3xl font-bold text-white" aria-hidden>0{i + 1}</p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-slate-400">{text}</p>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
@@ -58,12 +67,12 @@ export default function Home() {
           <Reveal>
             <h2 className={`${H2} leading-tight`}>Our world. Our people. <span className="grad-gold">Our experiences.</span></h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-400">Symbris Global is an independent events and experiences company founded by Meetali Batra Joshi, bringing together businesses, industry leaders, innovators and communities through professionally curated conferences, exhibitions, awards, media platforms and experiential events.</p>
-            <blockquote className="mt-8 border-l-2 border-gold-400 pl-5">
+            <blockquote id="leadership" className="mt-8 scroll-mt-32 border-l-2 border-gold-400 pl-5">
               <p className="font-display text-2xl font-semibold leading-snug text-white">Great events bring people together. Great experiences build lasting connections.</p>
               <footer className="mt-3 text-gold-300">Meetali Batra Joshi, Founder &amp; CEO</footer>
             </blockquote>
           </Reveal>
-          <Reveal className="divide-y divide-white/10 self-center border-y border-white/10">
+          <Reveal id="vision" className="scroll-mt-32 divide-y divide-white/10 self-center border-y border-white/10">
             {ABOUT.map(([title, text]) => <div key={title} className="py-6"><h3 className="font-display text-xl font-semibold text-white">{title}</h3><p className="mt-2 text-slate-400">{text}</p></div>)}
           </Reveal>
         </div>
@@ -72,12 +81,9 @@ export default function Home() {
       <section id="services" className="relative isolate scroll-mt-24 overflow-hidden py-20 sm:py-24">
         <div className="orb orb-a -z-10" aria-hidden /><div className="orb orb-b -z-10" aria-hidden />
         <div className={WRAP}>
-          <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
             <h2 className={`${H2} leading-tight`}>Our <span className="grad-gold">services</span></h2>
-            <div>
-              <p className="font-display text-xl font-semibold text-white">Experiences that bring ideas, industries and people together.</p>
-              <p className="mt-3 text-lg leading-relaxed text-slate-400">Choose what you are planning and tell us about it.</p>
-            </div>
+            <p className="mt-4 text-lg leading-relaxed text-slate-400">Choose what you are planning and tell us about it.</p>
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(({ icon: Icon, title, text }) => (
@@ -123,23 +129,20 @@ export default function Home() {
 
       <section id="past-experiences" className="scroll-mt-24 border-t border-white/10 py-20 sm:py-24">
         <div className={WRAP}>
-          <Reveal as="h2" className={H2}>Past experiences</Reveal>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {PAST.map(([title, text]) => <Reveal key={title} className="border-t border-gold-400/50 pt-5"><h3 className="font-display text-xl font-semibold text-white">{title}</h3><p className="mt-2 text-slate-400">{text}</p></Reveal>)}
-          </div>
           <Testimonials />
         </div>
       </section>
 
       <section id="contact" className="scroll-mt-24 bg-ink-900 py-20 sm:py-24">
-        <div className={`${WRAP} grid gap-12 lg:grid-cols-2 lg:gap-16`}>
-          <Reveal>
+        <Reveal className={`${WRAP} grid items-end gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-16`}>
+          <div>
             <h2 className={`${H2} leading-tight`}>Let’s create <span className="grad-gold">something meaningful.</span></h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate-400">Whether you are a business looking to participate in an international conference, a brand exploring sponsorship opportunities, an organisation planning an exhibition or a community seeking engaging experiences, Symbris Global welcomes opportunities to collaborate.</p>
-            <p className="mt-4 text-lg leading-relaxed text-slate-400">Tell us what you need and we will get back to you.</p>
-          </Reveal>
-          <Reveal><FormCard subject="General enquiry" /></Reveal>
-        </div>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-400">Whether you are a business looking to participate in an international conference, a brand exploring sponsorship opportunities, an organisation planning an exhibition or a community seeking engaging experiences, Symbris Global welcomes opportunities to collaborate.</p>
+          </div>
+          <div className="lg:justify-self-end">
+            <InterestButton subject="General enquiry" className={`${GOLD_BTN} px-7`}>Submit an Enquiry</InterestButton>
+          </div>
+        </Reveal>
       </section>
     </main>
   );

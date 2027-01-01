@@ -1,13 +1,9 @@
 // Search-engine text of the events that have their own address. Everything else on those pages comes from the store.
+// Dilli Queens has its own page in app/dilli-queens.
 // Events added in the admin open at /event?id=… instead.
 type EventPageInfo = { id: string; name: string; title: string; summary: string; description: string; image: string; startDate: string; place: string; country: string; price?: string };
 
 export const EVENT_PAGES: Record<string, EventPageInfo> = {
-  'delhi-ncr-queens': {
-    id: 'ev-queens', name: 'Delhi NCR Queens', title: 'Delhi NCR Queens, 8 March 2027', summary: 'International Women’s Day, 8 March 2027, Delhi NCR. From ₹3,999.',
-    description: 'Delhi NCR Queens is a community-led experience bringing women together for meaningful connections, friendships, leadership and celebrations.',
-    image: 'photo-1573497491208-6b1acb260507', startDate: '2027-03-08', place: 'Delhi NCR', country: 'IN', price: '3999'
-  },
   'markai-summit': {
     id: 'ev-markai', name: 'MarkAI Summit', title: 'MarkAI Summit, Kuala Lumpur, 25 June 2027', summary: '25 June 2027, Kuala Lumpur, Malaysia.',
     description: 'MarkAI Summit by Symbris Global takes place in Kuala Lumpur, Malaysia on 25 June 2027. Express your interest to attend, speak, sponsor or exhibit.',

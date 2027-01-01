@@ -8,22 +8,25 @@ import { InterestButton, InterestForm } from './Interest';
 
 const WRAP = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 
-export function PageHero({ image, crumb, title, intro, children }: { image: string; crumb: string; title: ReactNode; intro: string; children?: ReactNode }) {
+/** parent is the page between Home and this one in the breadcrumb. portrait puts a tall photo beside the text on wide screens, not behind it. */
+export function PageHero({ image, imageClass = '', portrait, parent, crumb, title, intro, children }: { image: string; imageClass?: string; portrait?: boolean; parent?: [label: string, href: string]; crumb: string; title: ReactNode; intro: ReactNode; children?: ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-40 xl:pt-48">
-      <Image src={unsplash(image)} alt="" fill sizes="100vw" quality={70} preload className="-z-20 object-cover" />
-      <div className="hero-overlay absolute inset-0 -z-10" />
+      <div className={`absolute inset-0 -z-20 ${portrait ? 'lg:left-[46%] lg:[mask-image:linear-gradient(90deg,transparent,#000_40%)]' : ''}`}>
+        <Image src={unsplash(image)} alt="" fill sizes="100vw" quality={70} preload className={`object-cover ${imageClass}`} />
+      </div>
+      <div className={`hero-overlay absolute inset-0 -z-10 ${portrait ? 'lg:opacity-60' : ''}`} />
       <div className={WRAP}>
-        <nav aria-label="Breadcrumb" className="text-sm text-slate-300"><Link href="/" className="hover:text-white">Home</Link> <span aria-hidden>/</span> <span className="text-white">{crumb}</span></nav>
+        <nav aria-label="Breadcrumb" className="text-sm text-slate-300"><Link href="/" className="hover:text-white">Home</Link> <span aria-hidden>/</span> {parent && <><Link href={parent[1]} className="hover:text-white">{parent[0]}</Link> <span aria-hidden>/</span> </>}<span className="text-white">{crumb}</span></nav>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-6xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{intro}</p>
+        <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 ${portrait ? 'lg:max-w-lg xl:max-w-xl' : ''}`}>{intro}</p>
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
   );
 }
 
-type SectionProps = { id: string; title: string; dark?: boolean; children: ReactNode };
+type SectionProps = { id: string; title: ReactNode; dark?: boolean; children: ReactNode };
 const band = (dark?: boolean) => `scroll-mt-24 py-16 sm:py-20${dark ? ' bg-ink-900' : ''}`;
 
 /** Heading on the left, text on the right. dark gives the lighter band used on every second section. */

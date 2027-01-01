@@ -9,6 +9,8 @@ window.SITE = {
   formEndpoint: '',
   social: { linkedin: '', instagram: '', facebook: '' },
   contact: { email: '', phone: '', address: '' },
-  // Real client quotes only: { quote: '', name: '', role: '' }. The "What our clients say" block shows once this has items.
+  founderLinkedin: 'https://www.linkedin.com/in/meetali-batra-joshi-1b131a33/',
+  // Real recommendations only: { quote: '', name: '', role: '', photo: '/assets/img/people/name.jpg' }. photo is optional.
+  // While this is empty, Past experiences shows a link to founderLinkedin instead.
   testimonials: []
 };

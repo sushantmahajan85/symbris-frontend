@@ -6,7 +6,7 @@ export { PageOff as default } from '@/lib/page-off';
 // import { pageMeta } from '@/lib/meta';
 //
 // const IMAGE = 'photo-1540575467063-178a50c2df87';
-// export const metadata = pageMeta('Events: Conferences, Expos & Summits', 'Upcoming Symbris Global events: Delhi NCR Queens (8 March 2027), MarkAI Summit in Kuala Lumpur (25 June 2027) and LexAI Summit in Dubai (November 2027).', IMAGE);
+// export const metadata = pageMeta('Events: Conferences, Expos & Summits', 'Upcoming Symbris Global events: Dilli Queens (8 March 2027), MarkAI Summit in Kuala Lumpur (25 June 2027) and LexAI Summit in Dubai (November 2027).', IMAGE);
 //
 // export default function Events() {
 //   return (

@@ -1,8 +1,11 @@
 'use client';
 // Everything on the landing page that comes from the event store.
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Quote } from 'lucide-react';
+import { unsplash } from '@/lib/meta';
+import { EVENT_PAGE } from '@/lib/nav';
 import { dateRange, priceLabel, useEvents, useSite, useStore, type SymbrisEvent } from '@/lib/store';
 import { GHOST_BTN, GOLD_BTN } from '@/lib/styles';
 import { InterestButton } from './Interest';
@@ -16,7 +19,7 @@ export function FeaturedEvent() {
   const price = priceLabel(ev);
   return (
     <div className="grad-border card-glow relative rounded-[32px] bg-ink-900/85 p-5 backdrop-blur-xl sm:p-8">
-      <p className="text-sm font-semibold text-gold-300">Upcoming featured event</p>
+      <p className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-gold-300">Upcoming featured event{ev.season && <span className="rounded-full border border-gold-400/50 px-3 py-1 text-xs">{ev.season}</span>}</p>
       <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">{ev.title}</h2>
       <p className="mt-1 font-display text-lg text-gold-300">{ev.tagline}</p>
       <p className="mt-3 hidden leading-relaxed text-slate-300 sm:block">{ev.about}</p>
@@ -27,9 +30,10 @@ export function FeaturedEvent() {
         <div><dt className="text-slate-400">From</dt><dd className="tnum mt-1 font-semibold text-white">{price ?? 'To be announced'}</dd></div>
       </dl>
       <div className="mt-6 grid grid-cols-2 gap-3">
-        <InterestButton subject="Express interest" eventId={ev.id} className={`${GOLD_BTN} px-2 text-[15px] sm:px-4 sm:text-base`}>Express Interest</InterestButton>
-        {/* The event pages are off, so event links open the interest form. With the pages on: <Link href={eventUrl(ev)}> */}
-        <InterestButton subject="Register" eventId={ev.id} className={`${GHOST_BTN} px-2 text-[15px] sm:px-4 sm:text-base`}>Register</InterestButton>
+        <InterestButton subject="Express interest" eventId={ev.id} className={`${GOLD_BTN} px-2 text-[15px] sm:text-base xl:text-[15px]`}>Express Interest</InterestButton>
+        {EVENT_PAGE[ev.id]
+          ? <Link href={EVENT_PAGE[ev.id]} className={`${GHOST_BTN} px-2 text-[15px] sm:text-base xl:text-[15px]`}>View Event</Link>
+          : <InterestButton subject="Register" eventId={ev.id} className={`${GHOST_BTN} px-2 text-[15px] sm:text-base xl:text-[15px]`}>Register</InterestButton>}
       </div>
     </div>
   );
@@ -51,7 +55,7 @@ export function Countdown({ target, className = 'mt-6 gap-2' }: { target: string
         const value = String(Math.floor(left / ms)).padStart(2, '0');
         left %= ms;
         return (
-          <div key={unit} className="petal grad-border flex min-w-0 flex-col items-center justify-center bg-gradient-to-br from-brand-600/90 to-fuchsia-700/80 px-1 py-3 sm:min-w-[84px] sm:px-3 sm:py-4">
+          <div key={unit} className="petal grad-border flex min-w-0 flex-col items-center justify-center bg-gradient-to-br from-brand-600/90 to-fuchsia-700/80 px-1 py-3 sm:py-4">
             {/* the key replays the tick animation when the number changes */}
             <span key={value} className={`tnum inline-block font-display text-2xl font-bold text-white sm:text-4xl${started ? ' tick' : ''}`}>{value}</span>
             <span className="mt-1 text-[10px] font-medium uppercase sm:text-[11px] sm:tracking-wider text-brand-100">{unit}</span>
@@ -72,9 +76,9 @@ export function EventTicker() {
         {Array.from({ length: copies }, (_, i) => (
           <div key={i} className="flex shrink-0" aria-hidden={i > 0 || undefined}>
             {events.map(e => (
-              <Link key={e.id} href="#upcoming" tabIndex={i > 0 ? -1 : undefined} className="flex shrink-0 items-center gap-3 pr-14 text-slate-300 hover:text-white">
+              <Link key={e.id} href={EVENT_PAGE[e.id] ?? '#upcoming'} tabIndex={i > 0 ? -1 : undefined} className="flex shrink-0 items-center gap-3 pr-14 text-slate-300 hover:text-white">
                 <span className="h-2 w-2 rounded-full bg-gold-400" /><strong className="font-display font-semibold text-white">{e.title}</strong>
-                {e.occasion && <span>{e.occasion}</span>}<span>{dateRange(e)}, {e.city}</span>
+                {e.season && <span>{e.season}</span>}{e.occasion && <span>{e.occasion}</span>}<span>{dateRange(e)}, {e.city}</span>
               </Link>
             ))}
           </div>
@@ -106,6 +110,7 @@ export function EventGrid({ show, empty, className = 'mt-8' }: { show: keyof typ
 function EventCard({ ev }: { ev: SymbrisEvent }) {
   const [broken, setBroken] = useState(false);
   const d = new Date(ev.start), part = (o: Intl.DateTimeFormatOptions) => d.toLocaleString('en-IN', o), price = priceLabel(ev);
+  const title = <span className="ev-title-line">{ev.title}</span>, hit = 'text-left after:absolute after:inset-0 after:z-[4] after:rounded-[28px] focus:outline-none'; // covers the whole card
   return (
     <Reveal as="article" className="ev-card card-glow group" data-tilt>
       <div className="ev-media">
@@ -123,8 +128,8 @@ function EventCard({ ev }: { ev: SymbrisEvent }) {
       <div className="spot" />
       <div className="relative z-[2] flex flex-1 flex-col px-5 pb-5 pt-4">
         <p className="text-sm font-medium text-gold-300">{ev.category}</p>
-        <h3 className="mt-1 font-display text-2xl font-semibold leading-snug text-white"><InterestButton subject="Register" eventId={ev.id} className="text-left after:absolute after:inset-0 after:z-[4] after:rounded-[28px] focus:outline-none"><span className="ev-title-line">{ev.title}</span></InterestButton></h3>
-        {ev.occasion && <p className="text-sm text-slate-300">{ev.occasion}</p>}
+        <h3 className="mt-1 font-display text-2xl font-semibold leading-snug text-white">{EVENT_PAGE[ev.id] ? <Link href={EVENT_PAGE[ev.id]} className={hit}>{title}</Link> : <InterestButton subject="Register" eventId={ev.id} className={hit}>{title}</InterestButton>}</h3>
+        {(ev.season || ev.occasion) && <p className="text-sm text-slate-300">{[ev.season, ev.occasion].filter(Boolean).join(', ')}</p>}
         <p className="mt-2 text-sm text-slate-400">{dateRange(ev)}, {ev.city}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div className="text-sm text-slate-300">{price ? <>From <span className="tnum font-display text-2xl font-bold text-white">{price}</span></> : 'Prices to be announced'}</div>
@@ -135,21 +140,51 @@ function EventCard({ ev }: { ev: SymbrisEvent }) {
   );
 }
 
-/** Hidden until site-config.js has real client quotes. */
+/** Past experiences: client recommendations from site-config.js. Until there are any, a panel leads to the ones on the founder's LinkedIn profile. */
 export function Testimonials() {
-  const quotes = useSite()?.testimonials;
-  if (!quotes?.length) return null;
+  const site = useSite();
+  const quotes = site?.testimonials ?? [];
+  const heading = (
+    <div>
+      <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">Past <span className="grad-gold">experiences</span></h2>
+      <p className="mt-3 font-display text-2xl font-semibold text-white">What our clients say</p>
+    </div>
+  );
+  const link = (className: string) => <a href={site?.founderLinkedin} target="_blank" rel="noopener" className={className}>Read the recommendations on LinkedIn <ArrowUpRight className="h-5 w-5 shrink-0" strokeWidth={1.9} aria-hidden /></a>;
+
+  if (!quotes.length) return (
+    <Reveal className="relative isolate grid overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-brand-700/50 via-ink-900 to-ink-900 lg:grid-cols-[1.15fr_1fr]">
+      <div className="p-6 sm:p-10 lg:py-14 lg:pl-14">
+        <Quote className="mb-6 h-12 w-12 fill-gold-400 text-gold-400" strokeWidth={1} aria-hidden />
+        {heading}
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">Read what clients and colleagues say about working with our founder, Meetali Batra Joshi.</p>
+        <div className="mt-8">{link(`${GOLD_BTN} px-6 py-3`)}</div>
+      </div>
+      <div className="relative order-first min-h-[220px] sm:min-h-[300px] lg:order-none">
+        <Image src={unsplash('photo-1475721027785-f74eccf877e2', 1200)} alt="A microphone on stage with guests in the background" fill sizes="(min-width: 1024px) 580px, 100vw" quality={70} className="object-cover [mask-image:linear-gradient(180deg,#000_55%,transparent)] lg:[mask-image:linear-gradient(90deg,transparent,#000_45%)]" />
+      </div>
+    </Reveal>
+  );
+
+  // A wide first card fills the row that the number of quotes would leave short.
+  const wide = `${quotes.length % 2 ? 'md:col-span-2' : ''} ${['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][quotes.length % 3]}`;
   return (
-    <div className="mt-16">
-      <h2 className="font-display text-3xl font-bold text-white">What our clients say</h2>
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {quotes.map(q => (
-          <figure key={q.name + q.quote} className="rounded-3xl border border-white/10 bg-ink-900 p-7">
-            <blockquote className="text-lg leading-relaxed text-slate-200">“{q.quote}”</blockquote>
-            <figcaption className="mt-4 text-sm text-slate-400"><span className="font-semibold text-white">{q.name}</span>, {q.role}</figcaption>
-          </figure>
+    <>
+      <Reveal className="flex flex-wrap items-end justify-between gap-6">{heading}{link(`${GHOST_BTN} px-6 py-3`)}</Reveal>
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {quotes.map((q, i) => (
+          <Reveal as="figure" key={q.name + q.quote} className={`card-glow flex flex-col rounded-3xl border border-white/10 p-6 sm:p-8 ${i ? 'bg-ink-900' : `bg-gradient-to-br from-brand-700/50 to-ink-900 ${wide}`}`}>
+            <Quote className="mb-4 h-8 w-8 fill-gold-400 text-gold-400" strokeWidth={1} aria-hidden />
+            <blockquote className={`max-w-3xl whitespace-pre-line leading-relaxed text-slate-200 ${i ? '' : 'text-lg'}`}>{q.quote}</blockquote>
+            <figcaption className="mt-auto flex items-center gap-4 pt-6 text-sm text-slate-400">
+              {q.photo
+                ? <img src={q.photo} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                : <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-700 font-display text-xl font-bold text-white" aria-hidden>{q.name[0]}</span>}
+              <span><span className="block font-display text-base font-semibold text-white">{q.name}</span>{q.role}</span>
+            </figcaption>
+          </Reveal>
         ))}
       </div>
-    </div>
+    </>
   );
 }

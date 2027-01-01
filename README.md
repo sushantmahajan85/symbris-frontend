@@ -8,7 +8,7 @@ npm run dev     # http://localhost:5191
 npm run build && npm start
 ```
 
-## Only the landing page is live
+## The landing page and Dilli Queens are live
 
 All other pages are commented out in `app/<page>/page.tsx` and answer 404. To turn one on, delete the `PageOff` export line in its file and uncomment the rest. Then restore what points to it:
 
@@ -23,6 +23,8 @@ All other pages are commented out in `app/<page>/page.tsx` and answer 404. To tu
 |---|---|
 | Landing page text | `app/page.tsx`, `components/Hero.tsx` |
 | Events | `public/assets/js/store.js` |
+| Dilli Queens page | `app/dilli-queens/page.tsx`, passes and lists in `lib/queens.ts` |
+| Dilli Queens payment page | `paymentLink` of `ev-queens` in `public/assets/js/store.js` |
 | Form address, chat ID, social links, client quotes | `public/assets/js/site-config.js` |
 | Interest form | `components/Interest.tsx` |
 | Colours | `tailwind.config.ts` |

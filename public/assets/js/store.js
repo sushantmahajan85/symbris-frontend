@@ -6,7 +6,7 @@
      fee, and releases the rest to the organiser (advance or final payout).
    ========================================================================= */
 (function () {
-  const KEY = 'symbris_demo_v2'; // change this when the seed data changes, so old browser data is not reused
+  const KEY = 'symbris_demo_v4'; // change this when the seed data changes, so old browser data is not reused
   const DAY = 86400000;
 
   const IMG = (id, w = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
@@ -94,12 +94,12 @@
   // The client's real events. dateLabel = shown instead of the date when the exact day is not fixed yet.
   // tiers: [] = price not announced. paymentLink = external payment page; empty = the demo checkout.
   const CLIENT_EVENTS = [
-    { id: 'ev-queens', slug: 'delhi-ncr-queens', title: 'Delhi NCR Queens', occasion: 'International Women’s Day', tagline: 'Connect. Celebrate. Empower.', category: 'Communities & Experiences', format: 'community', city: 'Delhi NCR', start: '2027-03-08', end: '2027-03-08', dateLabel: '', featured: true, image: 'photo-1573497491208-6b1acb260507',
-      about: 'A community-led experience bringing women together for meaningful connections, friendships, leadership and celebrations.',
-      tiers: [{ id: 't1', name: 'Entry Pass', price: 3999, qty: 500, perks: ['Entry to Delhi NCR Queens on 8 March 2027'], popular: true }] },
-    { id: 'ev-markai', slug: 'markai-summit', title: 'MarkAI Summit', occasion: '', tagline: 'Ideas, insights and industry connections in Kuala Lumpur.', category: 'Conferences & Summits', format: 'summit', city: 'Kuala Lumpur, Malaysia', start: '2027-06-25', end: '2027-06-25', dateLabel: '', featured: false, image: 'photo-1596422846543-75c6fc197f07',
+    { id: 'ev-queens', slug: 'dilli-queens', title: 'Dilli Queens', season: 'Season 1', occasion: 'International Women’s Day', tagline: 'Connect. Celebrate. Empower.', category: 'Communities & Experiences', format: 'community', city: 'Delhi NCR', start: '2027-03-08', end: '2027-03-08', dateLabel: '', paymentLink: '', featured: true, image: 'photo-1756483571539-0785b86baa38',
+      about: 'A Women’s Day celebration of friendship, music, laughter, fashion and unforgettable connections, with Bollywood Antakshari, a ramp walk, games, shopping and high tea.',
+      tiers: [{ id: 't1', name: 'Visitor Pass', price: 1499, qty: 500, perks: ['Event entry'], popular: true }] /* all passes: lib/queens.ts */ },
+    { id: 'ev-markai', slug: 'markai-summit', title: 'MarkAI Summit', occasion: '', tagline: 'Ideas, insights and industry connections in Kuala Lumpur.', category: 'Conferences, Expos & Summits', format: 'summit', city: 'Kuala Lumpur, Malaysia', start: '2027-06-25', end: '2027-06-25', dateLabel: '', featured: false, image: 'photo-1596422846543-75c6fc197f07',
       about: 'MarkAI Summit is a Symbris Global summit in Kuala Lumpur, Malaysia on 25 June 2027. The programme, speakers and ticket prices will be announced here. Express your interest to hear first.', tiers: [] },
-    { id: 'ev-lexai', slug: 'lexai-summit', title: 'LexAI Summit', occasion: '', tagline: 'Ideas, insights and industry connections in Dubai.', category: 'Conferences & Summits', format: 'summit', city: 'Dubai, UAE', start: '2027-11-01', end: '2027-11-30', dateLabel: 'November 2027', featured: false, image: 'photo-1512453979798-5ea266f8880c',
+    { id: 'ev-lexai', slug: 'lexai-summit', title: 'LexAI Summit', occasion: '', tagline: 'Ideas, insights and industry connections in Dubai.', category: 'Conferences, Expos & Summits', format: 'summit', city: 'Dubai, UAE', start: '2027-11-01', end: '2027-11-30', dateLabel: 'November 2027', featured: false, image: 'photo-1512453979798-5ea266f8880c',
       about: 'LexAI Summit is a Symbris Global summit in Dubai, UAE in November 2027. The exact date, programme, speakers and ticket prices will be announced here. Express your interest to hear first.', tiers: [] }
   ];
 
@@ -129,7 +129,7 @@
     });
 
     CLIENT_EVENTS.forEach(d => events.push({ ...JSON.parse(JSON.stringify(d)), image: IMG(d.image), thumb: IMG(d.image, 700), venue: 'Venue to be announced', address: d.city,
-      organizerId: 'org0', managedBy: 'platform', status: 'published', salesOpen: true, fundsHold: false, commission: 100, kind: 'conference', created: '2026-12-21', speakers: [], sponsors: [], schedule: [], paymentLink: '' }));
+      organizerId: 'org0', managedBy: 'platform', status: 'published', salesOpen: true, fundsHold: false, commission: 100, kind: 'conference', created: '2026-12-21', speakers: [], sponsors: [], schedule: [], paymentLink: d.paymentLink || '' }));
 
     const orders = []; let n = 10230; const now = Date.now();
     EVENT_DEFS.forEach(d => {
@@ -241,7 +241,9 @@
   function load() {
     if (cache) return cache;
     try { const raw = localStorage.getItem(KEY); if (raw) { cache = migrate(JSON.parse(raw)); return cache; } } catch (e) { /* ignore */ }
-    cache = migrate(seed()); save(); return cache;
+    cache = migrate(seed());
+    try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) { /* ignore */ } // not save(): nothing changed for the listeners
+    return cache;
   }
   // The platform's own organiser account, used for events Symbris Global runs itself
   function migrate(db) {
@@ -326,7 +328,7 @@
     markPayoutPaid(pid) { const db = load(); const p = db.payouts.find(x => x.id === pid); if (!p) return; p.status = 'paid'; p.ref = 'UTR' + Math.floor(1e9 + Math.random() * 9e9); p.paidAt = new Date().toISOString(); save(); },
     cancelPayout(pid) { const db = load(); const p = db.payouts.find(x => x.id === pid); if (!p || p.status !== 'processing') return; p.status = 'cancelled'; save(); },
     updateEvent(eid, patch) { const ev = this.event(eid); Object.assign(ev, patch); save(); return ev; },
-    CATEGORIES: ['Conferences & Summits', 'Exhibitions & Expos', 'Awards & Recognition', 'Media & Publications', 'Communities & Experiences', 'Technology', 'Business', 'Music', 'Startup', 'Design', 'Health', 'Comedy', 'Sports'],
+    CATEGORIES: ['Conferences, Expos & Summits', 'Exhibitions & Expos', 'Awards & Recognition', 'Media & Publications', 'Communities & Experiences', 'Technology', 'Business', 'Music', 'Startup', 'Design', 'Health', 'Comedy', 'Sports'],
     speakers() { return load().speakers; },
     addSpeaker(p) { const db = load(); const sp = { id: id('sp'), photo: '', role: '', company: '', ...p }; db.speakers.push(sp); save(); return sp; },
     /* Interest form, newsletter and contact messages all land here; the admin reads them under Enquiries. */

@@ -14,7 +14,7 @@ import { Schedule } from './Schedule';
 
 const CATEGORY_ICON: Record<string, LucideIcon> = {
   Technology: Cpu, Music: Music2, Business: BriefcaseBusiness, Startup: Rocket, Design: PenTool, Health: HeartPulse, Comedy: Laugh, Sports: Trophy,
-  'Conferences & Summits': Presentation, 'Exhibitions & Expos': Shop, 'Awards & Recognition': Award, 'Media & Publications': Newspaper, 'Communities & Experiences': Users
+  'Conferences, Expos & Summits': Presentation, 'Exhibitions & Expos': Shop, 'Awards & Recognition': Award, 'Media & Publications': Newspaper, 'Communities & Experiences': Users
 };
 const WRAP = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const H2 = 'font-display text-4xl font-bold text-white sm:text-5xl';

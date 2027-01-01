@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { FOOTER } from '@/lib/nav';
 import { useSite } from '@/lib/store';
-import { InterestButton, useInterest } from './Interest';
+import { InterestButton, NavAnchor, useInterest } from './Interest';
 import { Logo } from './Logo';
 
 const ICON = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round', className: 'h-5 w-5', 'aria-hidden': true } as const;
@@ -17,43 +17,48 @@ const SOCIAL_BTN = 'grid h-11 w-11 place-items-center rounded-xl border border-w
 
 export function Footer() {
   const site = useSite();
-  const { openInterest } = useInterest();
   return (
     <>
       <footer className="relative border-t border-white/10 bg-ink-950">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_1fr_1.3fr] lg:gap-12 lg:px-8">
-          <div className="flex items-center gap-5">
-            <Link href="/" className="logo-link inline-flex shrink-0 text-white" aria-label="Symbris Global home"><span className="block h-28 w-[104px]" aria-hidden><Logo uid="ft" /></span></Link>
-            <div>
-              <p className="font-display font-semibold leading-snug text-gold-400">Beyond Events.<br />Into Experiences.</p>
-              {/* An icon becomes a link once its address is set in site-config.js */}
-              <div className="mt-3 flex gap-2">
-                {SOCIAL.map(([key, label, icon]) => site?.social[key]
-                  ? <a key={key} href={site.social[key]} target="_blank" rel="noopener" aria-label={label} className={`${SOCIAL_BTN} transition-colors hover:border-gold-400/50 hover:text-gold-300`}>{icon}</a>
-                  : <span key={key} role="img" aria-label={label} title={label} className={SOCIAL_BTN}>{icon}</span>)}
+        <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[1fr_2.6fr] lg:gap-14">
+            <div className="flex items-start gap-5 lg:block">
+              <Link href="/" className="logo-link inline-flex shrink-0 text-white" aria-label="Symbris Global home"><span className="block h-28 w-[104px]" aria-hidden><Logo uid="ft" /></span></Link>
+              <div className="lg:mt-4">
+                <p className="font-display font-semibold leading-snug text-gold-400">Beyond Events. Into Experiences.</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">Creating platforms, curating experiences and bringing people together through business events, celebrations, media and communities.</p>
               </div>
             </div>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+              {FOOTER.map(([title, links]) => (
+                <div key={title}>
+                  <h2 className="font-display font-semibold text-white">{title}</h2>
+                  <ul className="mt-2 text-sm text-slate-400">
+                    {links.map(([label, href, subject]) => <li key={label}><NavAnchor className="inline-block py-1.5 hover:text-white" href={href} subject={subject}>{label}</NavAnchor></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-6">
-            {FOOTER.map(([title, links]) => (
-              <div key={title}>
-                <h2 className="font-display text-sm font-semibold text-white">{title}</h2>
-                <ul className="mt-2 text-sm text-slate-400">
-                  {links.map(([label, href, subject]) => <li key={label}><Link className="inline-block py-1.5 hover:text-white" href={href} onClick={subject ? e => { e.preventDefault(); openInterest(subject); } : undefined}>{label}</Link></li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h2 className="font-display text-sm font-semibold text-white">Stay connected</h2>
-            <p className="mb-3 mt-2 text-sm text-slate-400">Get updates on upcoming conferences, awards, experiences, community events and opportunities.</p>
+          <div id="stay-connected" className="mt-10 grid scroll-mt-32 items-center gap-5 border-t border-white/10 py-8 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-white">Stay connected</h2>
+              <p className="mt-1 font-semibold text-gold-300">Ideas, Events &amp; Experiences — Delivered to Your Inbox</p>
+              <p className="mt-1 text-sm text-slate-400">Get updates on upcoming conferences, awards, experiences, community events and opportunities.</p>
+            </div>
             <Newsletter />
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col items-center gap-x-6 gap-y-1 px-4 pb-24 pt-4 text-sm text-slate-400 sm:flex-row sm:px-6 sm:pb-4 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-x-6 gap-y-3 px-4 pb-24 pt-5 text-center text-sm text-slate-400 sm:px-6 lg:flex-row lg:justify-between lg:pb-5 lg:pr-28 lg:pl-8">
             <span>© 2027 SYMBRIS GLOBAL. All rights reserved.</span>
-            <span className="flex gap-6"><Link href="/privacy" className="py-1.5 hover:text-white">Privacy Policy</Link><Link href="/terms" className="py-1.5 hover:text-white">Terms &amp; Conditions</Link></span>
+            <span>Conferences · Celebrations · Communities · Experiences</span>
+            {/* An icon becomes a link once its address is set in site-config.js */}
+            <span id="social" className="flex gap-2">
+              {SOCIAL.map(([key, label, icon]) => site?.social[key]
+                ? <a key={key} href={site.social[key]} target="_blank" rel="noopener" aria-label={label} className={`${SOCIAL_BTN} transition-colors hover:border-gold-400/50 hover:text-gold-300`}>{icon}</a>
+                : <span key={key} role="img" aria-label={label} title={label} className={SOCIAL_BTN}>{icon}</span>)}
+            </span>
           </div>
         </div>
       </footer>
@@ -81,7 +86,7 @@ function Newsletter() {
   );
 }
 
-/** tawk.to live chat. On phones it loads after the first screen, because its greeting would cover the hero buttons. It loads once for the whole visit, so on phones it always sits high enough to clear the ticket bar of event pages. Without an ID in site-config.js, a button that opens the interest form takes its place. */
+/** tawk.to live chat. It loads after the first screen, because its greeting would cover the form and buttons of the banner. It loads once for the whole visit, so on phones it always sits high enough to clear the ticket bar of event pages. Without an ID in site-config.js, a button that opens the interest form takes its place. */
 function Chat() {
   const site = useSite();
   useEffect(() => {
@@ -94,7 +99,6 @@ function Chat() {
       s.src = `https://embed.tawk.to/${site.tawk.propertyId}/${site.tawk.widgetId || 'default'}`;
       document.head.appendChild(s);
     };
-    if (innerWidth >= 1024) { load(); return; }
     const onScroll = () => { if (scrollY > innerHeight * 0.7) { removeEventListener('scroll', onScroll); load(); } };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });

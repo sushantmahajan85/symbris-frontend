@@ -6,17 +6,17 @@ export { PageOff as default } from '@/lib/page-off';
 // import { pageMeta } from '@/lib/meta';
 //
 // const IMAGE = 'photo-1517457373958-b7bdd4587205';
-// export const metadata = pageMeta('Communities & Experiential Events', 'Social, networking, lifestyle and community experiences by Symbris Global, including Delhi NCR Queens on 8 March 2027.', IMAGE);
+// export const metadata = pageMeta('Communities & Experiential Events', 'Social, networking, lifestyle and community experiences by Symbris Global, including Dilli Queens on 8 March 2027.', IMAGE);
 //
 // export default function Communities() {
 //   return (
 //     <main id="main">
 //       <PageHero image={IMAGE} crumb="Communities" title="Communities & Experiential Events" intro="We create engaging social, networking, lifestyle and community experiences that encourage meaningful relationships, shared interests and memorable connections.">
-//         <Action href="#member">Become a member</Action><Action href="/delhi-ncr-queens" ghost>Delhi NCR Queens</Action>
+//         <Action href="#member">Become a member</Action><Action href="/dilli-queens" ghost>Dilli Queens</Action>
 //       </PageHero>
 //       <Section id="communities" title="Communities">
-//         <p>Our communities bring people with shared interests together, online and in person. Delhi NCR Queens is the first: a community-led experience for women, built around connections, friendships, leadership and celebrations.</p>
-//         <Actions><Action href="/delhi-ncr-queens" ghost>See Delhi NCR Queens</Action></Actions>
+//         <p>Our communities bring people with shared interests together, online and in person. Dilli Queens is the first: a community-led experience for women, built around connections, friendships, leadership and celebrations.</p>
+//         <Actions><Action href="/dilli-queens" ghost>See Dilli Queens</Action></Actions>
 //       </Section>
 //       <WideSection id="upcoming" title="Upcoming experiences" dark><EventGrid show="communities" empty="New experiences will be announced here." /></WideSection>
 //       <Section id="member" title="Become a member">

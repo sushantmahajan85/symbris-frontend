@@ -7,7 +7,7 @@ export type Tier = { id: string; name: string; price: number; qty: number; perks
 export type Speaker = { id: string; name: string; role: string; company: string; photo: string };
 export type Session = { from: string; to: string; title: string; topic: string | null; speakers: string[] };
 export type SymbrisEvent = {
-  id: string; slug?: string; title: string; occasion?: string; tagline: string; about: string; category: string; format?: string;
+  id: string; slug?: string; title: string; season?: string; occasion?: string; tagline: string; about: string; category: string; format?: string;
   city: string; venue: string; address: string; start: string; end: string; dateLabel: string; featured: boolean; image: string; thumb: string;
   status: 'draft' | 'pending' | 'published' | 'completed'; salesOpen: boolean; managedBy: 'platform' | 'organizer'; organizerId: string; paymentLink: string;
   tiers: Tier[]; speakers: string[]; schedule: { day: number; date: string; sessions: Session[] }[]; sponsors?: { name: string; type: string; logo?: string }[];
@@ -40,7 +40,8 @@ export type Site = {
   formEndpoint: string;
   social: Record<'linkedin' | 'instagram' | 'facebook', string>;
   contact: { email: string; phone: string; address: string };
-  testimonials: { quote: string; name: string; role: string }[];
+  founderLinkedin: string;
+  testimonials: { quote: string; name: string; role: string; photo?: string }[];
 };
 declare global {
   interface Window { Store?: StoreApi; SITE?: Site; Tawk_API?: Record<string, unknown>; Tawk_LoadStart?: Date }

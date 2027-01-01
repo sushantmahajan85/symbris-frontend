@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 // Used again when the other pages are turned on:
-// const PAGES = 'about|awards|communities|contact|delhi-ncr-queens|event|events|insights|lexai-summit|markai-summit|media|partner|privacy|terms|tickets';
+// const PAGES = 'about|awards|communities|contact|dilli-queens|event|events|insights|lexai-summit|markai-summit|media|partner|privacy|terms|tickets';
 
 const config: NextConfig = {
   turbopack: { root: __dirname },

@@ -211,32 +211,6 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 @keyframes iconDraw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
 @keyframes iconRedraw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
 
-/* ---------- Explore panels ---------- */
-.xp { display: grid; gap: 14px; }
-.xp-panel { min-width: 0; height: 300px; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255,255,255,.1); background: #1E1433; }
-.xp-hit { position: absolute; inset: 0; display: block; width: 100%; overflow: hidden; border-radius: inherit; text-align: left; }
-.xp-hit:focus-visible { outline-offset: -4px; border-radius: 28px; }
-.xp-img { transition: transform 1.2s var(--ease-out), filter .6s; }
-.xp-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,4,15,.1) 0%, rgba(13,8,24,.55) 45%, rgba(7,4,15,.95) 100%); }
-.xp-body { position: absolute; left: 0; bottom: 0; width: 100%; padding: 1.5rem; }
-.xp-side { display: none; }
-.xp-arrow { transition: translate .35s var(--ease-spring); }
-.xp-hit:hover .xp-arrow { translate: 4px 0; }
-.xp-hit:hover .xp-img { transform: scale(1.06); }
-@media (min-width: 640px) and (max-width: 1023px) { .xp { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1024px) {
-  .xp { display: flex; height: 480px; }
-  .xp-panel { height: auto; flex: 1 1 0; transition: flex-grow .8s var(--ease-out), border-color .4s; }
-  .xp-panel[data-on="true"] { flex-grow: 5.5; border-color: rgba(245,184,61,.35); }
-  .xp-panel .xp-img { filter: saturate(.5) brightness(.7); transform: scale(1.12); }
-  .xp-panel[data-on="true"] .xp-img { filter: none; transform: scale(1); }
-  /* fixed width, so the text does not rewrap while the panel opens */
-  .xp-body { width: 460px; padding: 2rem; opacity: 0; translate: 0 20px; transition: opacity .2s, translate .2s; }
-  .xp-panel[data-on="true"] .xp-body { opacity: 1; translate: 0 0; transition: opacity .5s .25s, translate .7s var(--ease-out) .25s; }
-  .xp-side { position: absolute; left: 50%; bottom: 1.75rem; display: block; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; white-space: nowrap; transition: opacity .4s .2s; }
-  .xp-panel[data-on="true"] .xp-side { opacity: 0; transition: opacity .15s; }
-}
-
 /* ---------- Step & stat cards ---------- */
 .step-card { position: relative; overflow: hidden; transition: transform .5s var(--ease-out), border-color .4s, box-shadow .5s; }
 .step-card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.3); box-shadow: 0 26px 50px -30px rgba(124,58,237,.6); }
@@ -303,4 +277,11 @@ body[data-event-page] .chat-btn { bottom: 5.75rem; }
   [data-tilt] { transform: none !important; }
   .orb { display: none; }
   .marquee-track { animation: none; }
+}
+
+/* FAQ answers slide open where the browser can animate to an automatic height; elsewhere they just open. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height .3s ease-out, content-visibility .3s allow-discrete; }
+  .faq[open]::details-content { height: auto; }
 }
