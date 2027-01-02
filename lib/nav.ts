@@ -31,7 +31,7 @@ export const subUrl = (href: string, sub: string) => (sub.startsWith('#') ? href
 
 export const FOOTER: [title: string, links: NavLink[]][] = [
   ['Explore', [['About Us', '/#about'], ['Our Events', '/#upcoming'], ['Conferences, Expos & Summits', '/#conferences'], ['Awards & Recognition', '/#awards'], ['Media & Publications', '/#media'], ['Communities & Experiences', '/#communities']]],
-  ['Our Services', ['Corporate Events', 'Event Management', 'Event Production', 'Weddings & Celebrations', 'Private Parties', 'Networking Experiences'].map((s): NavLink => [s, '/#services', s])],
+  ['Our Services', ['Corporate Events', 'Event Management', 'Event Production', 'Weddings & Celebrations', 'Private Parties', 'Networking Experiences'].map((s): NavLink => [s, '/#contact', s])],
   ['Work With Us', [['Organise an Event', '/#contact', 'Plan an event'], ['Event Partnership', '/#contact', 'Event partnership'], ['Become a Sponsor', '/#contact', 'Sponsorship'], ['Exhibition Opportunities', '/#contact', 'Exhibition'], ['Media Partnerships', '/#contact', 'Media partnership'], ['Brand Collaborations', '/#contact', 'Strategic partnership']]],
   ['Get in Touch', [['Contact Us', '/#contact'], ['Submit an Enquiry', '/#contact', 'General enquiry'], ['Partner With Us', '/#work-with-us'], ['Careers', '/#contact', 'Careers'], ['Privacy Policy', '/privacy'], ['Terms & Conditions', '/terms']]]
 ];
